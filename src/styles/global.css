@@ -3,17 +3,22 @@
 :root {
   color-scheme: light;
 
-  --bg: #dedad3;
-  --surface: #d3cec6;
-  --ink: #0a0a0a;
-  --muted: #5c5852;
-  --accent: #256f82;
-  --accent-ink: #ffffff;
+  --bg: #a6b3bc;
+  --surface: #b2bdc5;
+  --ink: #1c1c1c;
+  --muted: #38424a;
+  --accent: #2c3620;
+  --accent-ink: #e3e2da;
 
-  --stage-bg: #141618;
-  --stage-surface: #1b1e22;
-  --stage-border: #2a2f36;
-  --stage-ink: #f3f1ed;
+  --field-1: #a6b3bc;
+  --field-2: #b7c8be;
+  --field-3: #d6c4b8;
+  --field-4: #2c3620;
+  --field-4-ink: #e3e2da;
+
+  --stage-bg: #121518;
+  --stage-surface: #1a1e23;
+  --stage-ink: #f0efe9;
   --stage-muted: #9ca3af;
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -35,17 +40,17 @@ html,
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: 'Jost', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: 'Switzer', ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: var(--step-body);
   line-height: 1.5;
+  letter-spacing: -0.005em;
   overflow-x: clip;
 }
 
 .display-type {
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
 }
 
 .page-gutter {
@@ -54,33 +59,15 @@ body {
   margin-inline: auto;
 }
 
-.stage-chamfer {
-  clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%, 0 64px);
+/* One motif: trapezoid folder tab + matching chamfered corner */
+.motif-tab {
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
 }
 
-@media (max-width: 768px) {
-  .stage-chamfer {
-    clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%, 0 40px);
-  }
+.motif-chamfer {
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
 }
 
-/* Signature shutter reveal for atmosphere imagery */
-@keyframes shutterOpen {
-  from {
-    clip-path: inset(0 100% 0 0);
-    transform: scale(1.1);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    transform: scale(1);
-  }
-}
-
-.shutter-img {
-  animation: shutterOpen 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Subtle section entrance */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -93,28 +80,11 @@ body {
 }
 
 .reveal-up {
-  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shutter-img,
   .reveal-up {
-    animation: none;
-  }
-}
-
-/* Terminal caret blink inside showcase input */
-@keyframes blinkCaret {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-
-.caret-block {
-  animation: blinkCaret 1.05s steps(1, end) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .caret-block {
     animation: none;
   }
 }

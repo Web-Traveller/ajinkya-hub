@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { GITHUB_USER, projects } from '../data/projects';
+import SiteFooter from '../components/SiteFooter.astro';
+import { GITHUB_USER } from '../data/projects';
 
 interface Props {
   title: string;
@@ -9,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = 'Three free Windows trading and execution desktop apps by Ajinkya: FXJournal, Hammer Pro Journal, and ECN Execution Trainer.',
+  description = 'Free, open-source Windows desktop apps by Ajinkya: FXJournal, Hammer Pro Journal, and ECN Execution Trainer.',
 } = Astro.props;
 ---
 
@@ -21,60 +22,44 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-svh flex flex-col antialiased selection:bg-[#256f82] selection:text-white">
-    <header class="page-gutter w-full pt-7 pb-4 flex items-center justify-between gap-4">
+  <body class="min-h-svh flex flex-col antialiased selection:bg-[#2c3620] selection:text-[#e3e2da]">
+    <header class="page-gutter w-full pt-6 pb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div class="hidden sm:flex items-center gap-6 text-[15px] text-[var(--ink)]">
+        <a href="/#folders" class="hover:text-[var(--accent)] transition-colors">Apps</a>
+        <a href="/#preview" class="hover:text-[var(--accent)] transition-colors">Preview</a>
+        <a href="/#releases" class="hover:text-[var(--accent)] transition-colors">Releases</a>
+      </div>
+
       <a
         href="/"
-        class="whitespace-nowrap text-[16px] font-bold tracking-tight text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+        class="justify-self-start sm:justify-self-center whitespace-nowrap text-[17px] font-semibold tracking-tight text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
       >
         Ajinkya
       </a>
 
-      <nav aria-label="Primary" class="flex items-center gap-4 sm:gap-6 text-[15px] font-normal text-[var(--ink)]">
-        <a href="/#console" class="hover:text-[var(--accent)] transition-colors">Preview</a>
-        <a href="/#apps" class="hover:text-[var(--accent)] transition-colors">Apps</a>
+      <div class="justify-self-end flex items-center gap-5 text-[15px]">
         <a
           href={`https://github.com/${GITHUB_USER}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-[var(--accent)] transition-colors"
+          class="text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
         >
-          GitHub
+          GitHub ↗
         </a>
-      </nav>
+      </div>
     </header>
 
     <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <footer class="page-gutter w-full pt-16 pb-[30px]">
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-baseline gap-y-2 gap-x-6 text-[15px]">
-        <span class="text-[var(--muted)]">Free Windows tools by Ajinkya</span>
-
-        <div class="flex flex-wrap items-center gap-6 text-[var(--ink)]">
-          {projects.slice(0, 5).map((p) => (
-            <a href={`/apps/${p.slug}`} class="hover:text-[var(--accent)] transition-colors">{p.shortName}</a>
-          ))}
-          <a
-            href={`https://github.com/${GITHUB_USER}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-[var(--accent)] transition-colors"
-          >
-            GitHub
-          </a>
-        </div>
-
-        <span class="text-[var(--muted)] md:text-right">2026</span>
-      </div>
-    </footer>
+    <SiteFooter />
   </body>
 </html>

@@ -1,0 +1,47 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { Project } from '../data/projects';
+import type { ReleaseInfo } from '../lib/github';
+
+interface Props {
+  items: Array<{ project: Project; release: ReleaseInfo }>;
+}
+
+const { items } = Astro.props;
+---
+
+<section id="releases" class="w-full bg-[var(--field-3)] text-[var(--ink)] py-16 md:py-24 reveal-section">
+  <div class="page-gutter">
+    <h2 class="display-type text-[clamp(2rem,4.4vw,4rem)] text-[var(--ink)] max-w-[16ch] md:pl-[3vw]">
+      Every Windows build,<br />from GitHub.
+    </h2>
+
+    <div class="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="hidden lg:block lg:col-span-5 text-[14px] text-[var(--muted)]">
+        Installers
+      </div>
+
+      <div class="lg:col-span-7 space-y-8">
+        {items.map(({ project, release }) => (
+          <div class="space-y-2.5 reveal-section">
+            {release.assets.map((asset) => (
+              <a
+                href={asset.downloadUrl}
+                class="group grid grid-cols-1 sm:grid-cols-[150px_1fr_auto] items-baseline gap-x-4 gap-y-1 py-1.5 text-[15px] sm:text-[16px] hover:text-[var(--accent)] transition-colors"
+              >
+                <span class="text-[var(--muted)] font-medium">{project.shortName}</span>
+                <span class="truncate font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  {asset.name}
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-[14px] text-[var(--muted)] tabular-nums sm:justify-end">
+                  <span>{release.version} · {asset.sizeLabel || asset.kind.toUpperCase()}</span>
+                  <ArrowUpRight class="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,5 @@
 ---
+import { Download, ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import Layout from '../../layouts/Layout.astro';
 import { projects } from '../../data/projects';
 import { fetchLatestRelease } from '../../lib/github';
@@ -22,13 +23,14 @@ const publishedDate = release.publishedAt
 ---
 
 <Layout title={`${project.name} — Ajinkya`} description={project.description}>
-  <section class="page-gutter pt-10 md:pt-16 pb-16">
+  <section class="page-gutter pt-10 md:pt-14 pb-16">
     <div class="mb-8">
       <a
         href="/"
         class="inline-flex items-center gap-1.5 text-[15px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
       >
-        ← Back to all apps
+        <ArrowLeft class="w-4 h-4" />
+        <span>Back to all apps</span>
       </a>
     </div>
 
@@ -37,34 +39,46 @@ const publishedDate = release.publishedAt
         <h1 class="display-type text-[clamp(2.25rem,4.5vw,4rem)] text-[var(--ink)]">
           {project.name}
         </h1>
-        <p class="mt-5 text-[18px] text-[var(--muted)] leading-[1.55] max-w-[44ch]">
+        <p class="mt-5 text-[18px] text-[var(--ink)] leading-[1.55] max-w-[44ch]">
           {project.description}
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-4">
+        <div class="mt-5 flex flex-wrap gap-2">
+          {project.highlights.map((tag) => (
+            <span class="bg-[var(--field-2)] text-[var(--ink)] px-3 py-1 text-[13px] font-medium">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-5">
           <a
             href={release.primaryAsset?.downloadUrl ?? release.releasePageUrl}
-            class="inline-flex items-center justify-center bg-[var(--accent)] px-6 py-3.5 text-[15px] font-medium text-[var(--accent-ink)] hover:opacity-90 transition-opacity"
+            class="motif-tab inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-7 py-4 text-[15px] font-medium text-[var(--accent-ink)] hover:opacity-90 transition-opacity"
           >
-            Download {release.version}
-            {release.primaryAsset?.sizeLabel ? ` (${release.primaryAsset.sizeLabel})` : ''}
+            <Download class="w-4 h-4" />
+            <span>
+              Download {release.version}
+              {release.primaryAsset?.sizeLabel ? ` (${release.primaryAsset.sizeLabel})` : ''}
+            </span>
           </a>
           <a
             href={`https://github.com/${project.repo}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-3 py-3.5 text-[15px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+            class="inline-flex items-center gap-1 text-[15px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
           >
-            View Source on GitHub ↗
+            <span>View Source on GitHub</span>
+            <ArrowUpRight class="w-4 h-4" />
           </a>
         </div>
       </div>
 
       <div class="lg:col-span-6">
-        <div data-ui class="bg-[var(--stage-bg)] text-[var(--stage-ink)] p-6 sm:p-8 rounded-md">
+        <div data-ui class="motif-chamfer bg-[var(--stage-bg)] text-[var(--stage-ink)] p-6 sm:p-8">
           <div class="flex items-baseline justify-between gap-4 pb-4 mb-5">
             <h2 class="text-[18px] font-medium text-white">Installers ({release.version})</h2>
-            <span class="text-[13px] text-[#9ca3af] tabular-nums">
+            <span class="text-[13px] text-[var(--stage-muted)] tabular-nums">
               {publishedDate ?? project.platform}
             </span>
           </div>
@@ -79,17 +93,17 @@ const publishedDate = release.publishedAt
                     class:list={[
                       'flex items-center justify-between gap-4 rounded p-3.5 transition-colors',
                       isPrimary
-                        ? 'bg-[#256f82]/20 hover:bg-[#256f82]/30'
-                        : 'bg-[#1b1e22] hover:bg-[#22262b]',
+                        ? 'bg-[#2c3620] hover:bg-[#364228]'
+                        : 'bg-[var(--stage-surface)] hover:bg-[#23282f]',
                     ]}
                   >
                     <div class="min-w-0">
                       <div class="truncate text-[14px] font-medium text-white">{asset.name}</div>
-                      <div class="mt-0.5 text-[13px] text-[#9ca3af] tabular-nums">
+                      <div class="mt-0.5 text-[13px] text-[var(--stage-muted)] tabular-nums">
                         {asset.kind.toUpperCase()} {asset.sizeLabel ? `· ${asset.sizeLabel}` : ''}
                       </div>
                     </div>
-                    <span class="shrink-0 rounded bg-[#256f82] px-3 py-1.5 text-[13px] font-medium text-white">
+                    <span class="shrink-0 rounded bg-[#e3e2da] px-3 py-1.5 text-[13px] font-medium text-[#1c1c1c]">
                       Download
                     </span>
                   </a>
@@ -101,7 +115,7 @@ const publishedDate = release.publishedAt
               href={release.releasePageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded bg-[#256f82] px-4 py-2.5 text-[14px] font-medium text-white"
+              class="inline-flex items-center gap-2 rounded bg-[#2c3620] px-4 py-2.5 text-[14px] font-medium text-[#e3e2da]"
             >
               Open GitHub Releases ↗
             </a>
@@ -109,7 +123,7 @@ const publishedDate = release.publishedAt
 
           {release.notes && (
             <div class="mt-6 pt-5">
-              <div class="text-[13px] text-[#9ca3af] mb-2">Release Notes</div>
+              <div class="text-[13px] text-[var(--stage-muted)] mb-2">Release Notes</div>
               <pre class="whitespace-pre-wrap font-sans text-[14px] text-[#d1d5db] leading-relaxed">{release.notes}</pre>
             </div>
           )}
