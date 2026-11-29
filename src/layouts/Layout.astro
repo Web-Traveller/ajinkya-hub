@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import { GITHUB_USER, projects } from '../data/projects';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Three free Windows trading and execution desktop apps by Ajinkya: FXJournal, Hammer Pro Journal, and ECN Execution Trainer.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-svh flex flex-col antialiased selection:bg-[#256f82] selection:text-white">
+    <header class="page-gutter w-full pt-7 pb-4 flex items-center justify-between gap-4">
+      <a
+        href="/"
+        class="whitespace-nowrap text-[16px] font-bold tracking-tight text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+      >
+        Ajinkya
+      </a>
+
+      <nav aria-label="Primary" class="flex items-center gap-4 sm:gap-6 text-[15px] font-normal text-[var(--ink)]">
+        <a href="/#console" class="hover:text-[var(--accent)] transition-colors">Preview</a>
+        <a href="/#apps" class="hover:text-[var(--accent)] transition-colors">Apps</a>
+        <a
+          href={`https://github.com/${GITHUB_USER}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent)] transition-colors"
+        >
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <footer class="page-gutter w-full pt-16 pb-[30px]">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-baseline gap-y-2 gap-x-6 text-[15px]">
+        <span class="text-[var(--muted)]">Free Windows tools by Ajinkya</span>
+
+        <div class="flex flex-wrap items-center gap-6 text-[var(--ink)]">
+          {projects.slice(0, 5).map((p) => (
+            <a href={`/apps/${p.slug}`} class="hover:text-[var(--accent)] transition-colors">{p.shortName}</a>
+          ))}
+          <a
+            href={`https://github.com/${GITHUB_USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--accent)] transition-colors"
+          >
+            GitHub
+          </a>
+        </div>
+
+        <span class="text-[var(--muted)] md:text-right">2026</span>
+      </div>
+    </footer>
+  </body>
+</html>
