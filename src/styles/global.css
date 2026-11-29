@@ -28,11 +28,36 @@
 
   --margin-x: 40px;
   accent-color: var(--accent);
+  scrollbar-color: var(--accent) var(--bg);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+  }
 }
 
 @media (max-width: 768px) {
   :root {
     --margin-x: 20px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

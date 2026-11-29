@@ -13,13 +13,11 @@ const { items } = Astro.props;
 <section id="releases" class="w-full bg-[var(--field-3)] text-[var(--ink)] py-16 md:py-24 reveal-section">
   <div class="page-gutter">
     <h2 class="display-type text-[clamp(2rem,4.4vw,4rem)] text-[var(--ink)] max-w-[16ch] md:pl-[3vw]">
-      Every Windows build,<br />from GitHub.
+      Windows installers.
     </h2>
 
-    <div class="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="hidden lg:block lg:col-span-5 text-[14px] text-[var(--muted)]">
-        Installers
-      </div>
+    <div class="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="hidden lg:block lg:col-span-5"></div>
 
       <div class="lg:col-span-7 space-y-8">
         {items.map(({ project, release }) => (

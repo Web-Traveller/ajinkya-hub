@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
-import { GITHUB_USER } from '../data/projects';
 
 interface Props {
   title: string;
@@ -30,32 +29,6 @@ const {
     />
   </head>
   <body class="min-h-svh flex flex-col antialiased selection:bg-[#2c3620] selection:text-[#e3e2da]">
-    <header class="page-gutter w-full pt-6 pb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-      <div class="hidden sm:flex items-center gap-6 text-[15px] text-[var(--ink)]">
-        <a href="/#folders" class="hover:text-[var(--accent)] transition-colors">Apps</a>
-        <a href="/#preview" class="hover:text-[var(--accent)] transition-colors">Preview</a>
-        <a href="/#releases" class="hover:text-[var(--accent)] transition-colors">Releases</a>
-      </div>
-
-      <a
-        href="/"
-        class="justify-self-start sm:justify-self-center whitespace-nowrap text-[17px] font-semibold tracking-tight text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
-      >
-        Ajinkya
-      </a>
-
-      <div class="justify-self-end flex items-center gap-5 text-[15px]">
-        <a
-          href={`https://github.com/${GITHUB_USER}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
-        >
-          GitHub ↗
-        </a>
-      </div>
-    </header>
-
     <main class="flex-1 w-full">
       <slot />
     </main>

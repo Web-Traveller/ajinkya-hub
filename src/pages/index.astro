@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FolderStackHero from '../components/FolderStackHero.astro';
-import AppShowcase from '../components/AppShowcase.astro';
 import ReleaseTable from '../components/ReleaseTable.astro';
 import { projects } from '../data/projects';
 import { fetchLatestRelease } from '../lib/github';
@@ -14,9 +13,8 @@ const items = await Promise.all(
 );
 ---
 
-<Layout title="Ajinkya — Desktop Trading & Execution Apps">
+<Layout title="Ajinkya — My Desktop Trading Apps">
   <FolderStackHero items={items} />
-  <AppShowcase items={items} />
   <ReleaseTable items={items} />
 
   <script>

@@ -16,20 +16,20 @@ const folderThemes = [
 ];
 ---
 
-<section id="folders" class="page-gutter pt-8 md:pt-12 pb-16">
+<section id="folders" class="page-gutter pt-14 md:pt-20 pb-16">
   <div class="text-center max-w-3xl mx-auto reveal-up">
-    <h1 class="display-type text-[clamp(3rem,7.2vw,6.75rem)] text-[var(--ink)]">
-      Trade locally.
+    <h1 class="display-type text-[clamp(2.5rem,6.5vw,5.75rem)] text-[var(--ink)]">
+      Desktop trading apps.
     </h1>
-    <p class="mt-4 mx-auto max-w-[44ch] text-[18px] sm:text-[20px] text-[var(--muted)] leading-[1.45]">
-      Free Windows desktop apps by Ajinkya. Pick a folder tab below to inspect the app and download its latest installer.
+    <p class="mt-4 mx-auto max-w-[42ch] text-[17px] sm:text-[19px] text-[var(--muted)] leading-[1.45]">
+      Free Windows tools for trading and execution.
     </p>
   </div>
 
   <!-- Tabbed Folder Stack -->
   <div class="mt-10 md:mt-14 max-w-[1120px] mx-auto">
-    <!-- Folder Tabs Row -->
-    <div class="flex flex-nowrap overflow-x-auto items-end gap-1.5 sm:gap-3 px-0 sm:px-6" role="tablist" aria-label="Select application folder">
+    <!-- Folder Tabs Row (no scrollbar; centered cleanly) -->
+    <div class="flex flex-wrap sm:flex-nowrap justify-center items-end gap-1 sm:gap-3 px-0 sm:px-6" role="tablist" aria-label="Select application folder">
       {items.map(({ project }, index) => {
         const theme = folderThemes[index % folderThemes.length];
         const isFirst = index === 0;
@@ -41,7 +41,7 @@ const folderThemes = [
             data-folder-tab={project.slug}
             style={`background-color: ${theme.bg}; color: ${theme.ink};`}
             class:list={[
-              'folder-tab motif-tab shrink-0 px-4 sm:px-8 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 text-[14px] sm:text-[17px] font-medium cursor-pointer transition-transform duration-200',
+              'folder-tab motif-tab px-3.5 sm:px-8 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 text-[13px] sm:text-[17px] font-medium cursor-pointer transition-transform duration-200',
               isFirst ? 'translate-y-0 z-10' : 'translate-y-1 opacity-90 hover:translate-y-0',
             ]}
           >
