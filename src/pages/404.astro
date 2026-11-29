@@ -1,0 +1,24 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="404 — Page Not Found | Ajinkya" description="This page could not be found.">
+  <section class="page-gutter pt-20 md:pt-28 pb-24 text-center">
+    <h1 class="display-type text-[clamp(3.5rem,10vw,7.5rem)] text-[var(--ink)]">
+      404
+    </h1>
+    <p class="mt-4 mx-auto max-w-[40ch] text-[18px] text-[var(--muted)] leading-[1.5]">
+      This page does not exist. Head back to the apps list to download the latest Windows installers.
+    </p>
+    <div class="mt-8">
+      <a
+        href="/"
+        class="motif-tab inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-7 py-4 text-[16px] font-medium text-[var(--accent-ink)] hover:opacity-90 transition-opacity"
+      >
+        <ArrowLeft class="w-4 h-4" />
+        <span>Back to all apps</span>
+      </a>
+    </div>
+  </section>
+</Layout>
