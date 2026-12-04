@@ -72,7 +72,12 @@ const folderThemes = [
                   <h2 class="display-type text-[clamp(1.75rem,3.2vw,2.75rem)]">
                     {project.name}
                   </h2>
-                  <span style={`color: ${theme.muted};`} class="text-[15px] font-medium tabular-nums">
+                  <span
+                    data-live-version={project.slug}
+                    data-with-platform="true"
+                    style={`color: ${theme.muted};`}
+                    class="text-[15px] font-medium tabular-nums"
+                  >
                     {release.version} · {project.platform}
                   </span>
                 </div>
@@ -96,11 +101,12 @@ const folderThemes = [
               <div class="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-4 pt-1">
                 <a
                   href={primaryUrl}
+                  data-live-primary={project.slug}
                   style={`background-color: ${theme.btnBg}; color: ${theme.btnInk};`}
                   class="motif-tab inline-flex items-center justify-center gap-2.5 px-7 py-4 text-[16px] font-medium hover:opacity-90 transition-opacity w-full sm:w-auto"
                 >
                   <Download class="w-4 h-4 shrink-0" />
-                  <span>
+                  <span data-live-primary-label>
                     Download {release.primaryAsset?.kind.toUpperCase() ?? 'Installer'}
                     {release.primaryAsset?.sizeLabel ? ` (${release.primaryAsset.sizeLabel})` : ''}
                   </span>
@@ -110,6 +116,7 @@ const folderThemes = [
                   {msiAsset && (
                     <a
                       href={msiAsset.downloadUrl}
+                      data-live-msi={project.slug}
                       style={`color: ${theme.ink};`}
                       class="font-medium underline underline-offset-4 hover:opacity-75 transition-opacity"
                     >

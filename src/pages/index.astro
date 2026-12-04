@@ -18,6 +18,11 @@ const items = await Promise.all(
   <ReleaseTable items={items} />
 
   <script>
+    import { projects } from '../data/projects';
+    import { refreshLiveReleases } from '../lib/liveReleases';
+
+    refreshLiveReleases(projects.map((p) => ({ slug: p.slug, repo: p.repo, platform: p.platform })));
+
     const revealSections = document.querySelectorAll<HTMLElement>('.reveal-section');
     if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       revealSections.forEach((el) => {

@@ -54,10 +54,12 @@ const publishedDate = release.publishedAt
         <div class="mt-8 flex flex-wrap items-center gap-5">
           <a
             href={release.primaryAsset?.downloadUrl ?? release.releasePageUrl}
+            data-live-primary={project.slug}
+            data-use-version-label="true"
             class="motif-tab inline-flex items-center justify-center gap-2 bg-[var(--accent)] px-7 py-4 text-[15px] font-medium text-[var(--accent-ink)] hover:opacity-90 transition-opacity"
           >
             <Download class="w-4 h-4" />
-            <span>
+            <span data-live-primary-label>
               Download {release.version}
               {release.primaryAsset?.sizeLabel ? ` (${release.primaryAsset.sizeLabel})` : ''}
             </span>
@@ -77,7 +79,9 @@ const publishedDate = release.publishedAt
       <div class="lg:col-span-6">
         <div data-ui class="motif-chamfer bg-[var(--stage-bg)] text-[var(--stage-ink)] p-6 sm:p-8">
           <div class="flex items-baseline justify-between gap-4 pb-4 mb-5">
-            <h2 class="text-[18px] font-medium text-white">Installers ({release.version})</h2>
+            <h2 class="text-[18px] font-medium text-white">
+              Installers (<span data-live-version={project.slug}>{release.version}</span>)
+            </h2>
             <span class="text-[13px] text-[var(--stage-muted)] tabular-nums">
               {publishedDate ?? project.platform}
             </span>
@@ -90,6 +94,9 @@ const publishedDate = release.publishedAt
                 return (
                   <a
                     href={asset.downloadUrl}
+                    data-live-asset-slug={project.slug}
+                    data-live-asset-kind={asset.kind}
+                    data-meta-format="detail"
                     class:list={[
                       'flex items-center justify-between gap-4 rounded p-3.5 transition-colors',
                       isPrimary
@@ -98,8 +105,8 @@ const publishedDate = release.publishedAt
                     ]}
                   >
                     <div class="min-w-0">
-                      <div class="truncate text-[14px] font-medium text-white">{asset.name}</div>
-                      <div class="mt-0.5 text-[13px] text-[var(--stage-muted)] tabular-nums">
+                      <div data-live-asset-name class="truncate text-[14px] font-medium text-white">{asset.name}</div>
+                      <div data-live-asset-meta class="mt-0.5 text-[13px] text-[var(--stage-muted)] tabular-nums">
                         {asset.kind.toUpperCase()} {asset.sizeLabel ? `· ${asset.sizeLabel}` : ''}
                       </div>
                     </div>
@@ -124,4 +131,13 @@ const publishedDate = release.publishedAt
       </div>
     </div>
   </section>
+
+  <script define:vars={{ slug: project.slug, repo: project.repo, platform: project.platform }}>
+    window.__appLiveMeta = { slug, repo, platform };
+  </script>
+  <script>
+    import { refreshLiveReleases } from '../../lib/liveReleases';
+    const meta = (window as unknown as { __appLiveMeta?: { slug: string; repo: string; platform: string } }).__appLiveMeta;
+    if (meta) refreshLiveReleases([meta]);
+  </script>
 </Layout>
