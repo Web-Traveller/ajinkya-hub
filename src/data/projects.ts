@@ -30,10 +30,10 @@ export const projects: Project[] = [
     platform: 'Windows (.exe / .msi)',
     repo: 'Web-Traveller/hammer-pro-journal',
     highlights: ['Order Import', 'R-Multiple Stats', '100% Local'],
-    fallbackVersion: 'v2.3.4',
+    fallbackVersion: 'v2.3.7',
     fallbackAssets: [
-      { name: 'Hammer.Pro.Journal_2.3.4_x64-setup.exe', sizeLabel: '4.6 MB', kind: 'exe' },
-      { name: 'Hammer.Pro.Journal_2.3.4_x64_en-US.msi', sizeLabel: '5.9 MB', kind: 'msi' },
+      { name: 'Hammer.Pro.Journal_2.3.7_x64-setup.exe', sizeLabel: '4.9 MB', kind: 'exe' },
+      { name: 'Hammer.Pro.Journal_2.3.7_x64_en-US.msi', sizeLabel: '6.5 MB', kind: 'msi' },
     ],
   },
   {
